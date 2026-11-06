@@ -6,17 +6,16 @@ venv/
 env/
 
 # ============================================================
-# Dataset Files (too large for GitHub)
+# Dataset and Processed Data Files
 # ============================================================
 dataset/
 dataset.zip
+data/
 
 # ============================================================
-# Processed Data and Model Outputs
+# Model Checkpoints (weights and binaries)
 # ============================================================
-data/processed/
-data/splits/
-outputs/
+outputs/checkpoints/
 checkpoints/
 *.pt
 *.pth

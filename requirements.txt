@@ -31,9 +31,8 @@ jupyter>=1.1,<2
 ipykernel>=6.0
 
 # ============================================================
-# Phase 2+ Dependencies (install when needed)
-# Uncomment when ready for model training:
+# Phase 2+ Dependencies
 # ============================================================
-# shap>=0.45              # SHAP explanations
-# streamlit>=1.38         # Web application
+shap>=0.45              # SHAP explanations
+streamlit>=1.38         # Web application
 # opencv-python>=4.9      # Image processing (alternative to Pillow)

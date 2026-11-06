@@ -1,0 +1,4 @@
+model_name,modality,status,evaluated_cohort,threshold,roc_auc,pr_auc,sensitivity,specificity,f1_score,balanced_accuracy,accuracy,notes
+Clinical-Only MLP,Clinical Predictors (25 features),COMPLETED,"Cohort A (Clinical Test, N=80)",0.49,0.5746527777777778,0.2382722530033743,0.25,0.8055555555555556,0.16666666666666666,0.5277777777777778,0.75,Trained on Cohort A train split; threshold selected on validation split (youden).
+Image-Only EfficientNet-B0,TDI Echocardiogram Images (270 images),BLOCKED,N/A,,,,,,,,,BLOCKED: Dataset lacks verified mapping linking image filenames to CTRCD labels (ISSUE-01).
+Multimodal Attention Fusion,Paired Clinical + TDI Image Embeddings,BLOCKED,N/A,,,,,,,,,BLOCKED: Cannot construct real paired multimodal training/evaluation tuples without verified mapping.

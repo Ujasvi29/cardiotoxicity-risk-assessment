@@ -1,0 +1,250 @@
+{
+  "module": "Module 17 \u2014 Missing-Modality Experiments",
+  "objective": "Evaluate model robustness and fallback behavior when modalities are missing or corrupt",
+  "experiments_summary": [
+    {
+      "experiment_id": "EXP-01",
+      "name": "Complete Modality Baseline",
+      "image_status": "Available",
+      "clinical_status": "Available",
+      "real_data_status": "BLOCKED (ISSUE-01: No verified image-patient linkage)",
+      "evaluation_mode": "Synthetic Architecture Demonstration Only",
+      "test_accuracy": null,
+      "test_roc_auc": null,
+      "test_sensitivity": null,
+      "test_specificity": null,
+      "notes": "Multimodal architecture operational; real evaluation awaits verified image-clinical pairs."
+    },
+    {
+      "experiment_id": "EXP-02",
+      "name": "Image Modality Unavailable (Clinical Fallback)",
+      "image_status": "Missing",
+      "clinical_status": "Available",
+      "real_data_status": "COMPLETED (Evaluated on Real Cohort A Test Split)",
+      "evaluation_mode": "Real Patient Data (Cohort A Test, N=80)",
+      "test_accuracy": 0.75,
+      "test_roc_auc": 0.5746527777777778,
+      "test_sensitivity": 0.25,
+      "test_specificity": 0.8055555555555556,
+      "notes": "TDI image absent; router cleanly redirected to independently trained Module 16 Clinical-Only MLP."
+    },
+    {
+      "experiment_id": "EXP-03",
+      "name": "Clinical Modality Unavailable (Image Fallback)",
+      "image_status": "Available",
+      "clinical_status": "Missing",
+      "real_data_status": "BLOCKED (ISSUE-01: No verified image labels or trained weights)",
+      "evaluation_mode": "Blocked",
+      "test_accuracy": null,
+      "test_roc_auc": null,
+      "test_sensitivity": null,
+      "test_specificity": null,
+      "notes": "Clinical data absent; cannot evaluate real image predictions without verified ground truth."
+    }
+  ],
+  "real_data_experiment_2_fallback": {
+    "cohort": "Cohort A (Clinical Test Split, N=80)",
+    "model_invoked": "ClinicalOnlyClassifier (Module 16 Checkpoint)",
+    "routing_path": "FALLBACK_CLINICAL_ONLY",
+    "threshold_applied": 0.49,
+    "metrics": {
+      "accuracy": 0.75,
+      "precision": 0.125,
+      "recall": 0.25,
+      "specificity": 0.8055555555555556,
+      "f1_score": 0.16666666666666666,
+      "roc_auc": 0.5746527777777778,
+      "pr_auc": 0.2382722530033743,
+      "confusion_matrix": [
+        [
+          58,
+          14
+        ],
+        [
+          6,
+          2
+        ]
+      ],
+      "true_negatives": 58,
+      "false_positives": 14,
+      "false_negatives": 6,
+      "true_positives": 2,
+      "false_positive_rate": 0.19444444444444445,
+      "false_negative_rate": 0.75,
+      "positive_predictive_value": 0.125,
+      "negative_predictive_value": 0.90625,
+      "balanced_accuracy": 0.5277777777777778,
+      "threshold_applied": 0.49,
+      "total_samples": 80,
+      "positive_samples": 8,
+      "negative_samples": 72,
+      "undefined_metrics": []
+    }
+  },
+  "synthetic_robustness_benchmark": {
+    "status": "SIMULATED TECHNICAL DEMONSTRATION",
+    "sample_size": 200,
+    "prevalence": 0.1,
+    "strategies": {
+      "complete_multimodal": {
+        "accuracy": 0.875,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 0.9722222222222222,
+        "f1_score": null,
+        "roc_auc": 0.3630555555555556,
+        "pr_auc": 0.07742944783753503,
+        "confusion_matrix": [
+          [
+            175,
+            5
+          ],
+          [
+            20,
+            0
+          ]
+        ],
+        "true_negatives": 175,
+        "false_positives": 5,
+        "false_negatives": 20,
+        "true_positives": 0,
+        "false_positive_rate": 0.027777777777777776,
+        "false_negative_rate": 1.0,
+        "positive_predictive_value": 0.0,
+        "negative_predictive_value": 0.8974358974358975,
+        "balanced_accuracy": 0.4861111111111111,
+        "threshold_applied": 0.5,
+        "total_samples": 200,
+        "positive_samples": 20,
+        "negative_samples": 180,
+        "undefined_metrics": [
+          "f1_score"
+        ]
+      },
+      "naive_zero_masking": {
+        "accuracy": 0.89,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 0.9888888888888889,
+        "f1_score": null,
+        "roc_auc": 0.465,
+        "pr_auc": 0.10245606786451567,
+        "confusion_matrix": [
+          [
+            178,
+            2
+          ],
+          [
+            20,
+            0
+          ]
+        ],
+        "true_negatives": 178,
+        "false_positives": 2,
+        "false_negatives": 20,
+        "true_positives": 0,
+        "false_positive_rate": 0.011111111111111112,
+        "false_negative_rate": 1.0,
+        "positive_predictive_value": 0.0,
+        "negative_predictive_value": 0.898989898989899,
+        "balanced_accuracy": 0.49444444444444446,
+        "threshold_applied": 0.5,
+        "total_samples": 200,
+        "positive_samples": 20,
+        "negative_samples": 180,
+        "undefined_metrics": [
+          "f1_score"
+        ]
+      },
+      "modality_aware_masking": {
+        "accuracy": 0.79,
+        "precision": 0.13333333333333333,
+        "recall": 0.2,
+        "specificity": 0.8555555555555555,
+        "f1_score": 0.16,
+        "roc_auc": 0.4330555555555556,
+        "pr_auc": 0.10134081501594644,
+        "confusion_matrix": [
+          [
+            154,
+            26
+          ],
+          [
+            16,
+            4
+          ]
+        ],
+        "true_negatives": 154,
+        "false_positives": 26,
+        "false_negatives": 16,
+        "true_positives": 4,
+        "false_positive_rate": 0.14444444444444443,
+        "false_negative_rate": 0.8,
+        "positive_predictive_value": 0.13333333333333333,
+        "negative_predictive_value": 0.9058823529411765,
+        "balanced_accuracy": 0.5277777777777778,
+        "threshold_applied": 0.5,
+        "total_samples": 200,
+        "positive_samples": 20,
+        "negative_samples": 180,
+        "undefined_metrics": []
+      },
+      "modality_dropout_trained": {
+        "accuracy": 0.985,
+        "precision": 0.9473684210526315,
+        "recall": 0.9,
+        "specificity": 0.9944444444444445,
+        "f1_score": 0.9230769230769231,
+        "roc_auc": 0.985,
+        "pr_auc": 0.9391613503455609,
+        "confusion_matrix": [
+          [
+            179,
+            1
+          ],
+          [
+            2,
+            18
+          ]
+        ],
+        "true_negatives": 179,
+        "false_positives": 1,
+        "false_negatives": 2,
+        "true_positives": 18,
+        "false_positive_rate": 0.005555555555555556,
+        "false_negative_rate": 0.1,
+        "positive_predictive_value": 0.9473684210526315,
+        "negative_predictive_value": 0.988950276243094,
+        "balanced_accuracy": 0.9472222222222222,
+        "threshold_applied": 0.5,
+        "total_samples": 200,
+        "positive_samples": 20,
+        "negative_samples": 180,
+        "undefined_metrics": []
+      }
+    },
+    "deltas_relative_to_complete": {
+      "naive_zero_masking": {
+        "roc_auc_delta": 0.10194444444444445,
+        "sensitivity_delta": 0.0,
+        "specificity_delta": 0.01666666666666672,
+        "accuracy_delta": 0.015000000000000013,
+        "false_negative_rate_delta": 0.0
+      },
+      "modality_aware_masking": {
+        "roc_auc_delta": 0.07,
+        "sensitivity_delta": 0.2,
+        "specificity_delta": -0.1166666666666667,
+        "accuracy_delta": -0.08499999999999996,
+        "false_negative_rate_delta": -0.19999999999999996
+      },
+      "modality_dropout_trained": {
+        "roc_auc_delta": 0.6219444444444444,
+        "sensitivity_delta": 0.9,
+        "specificity_delta": 0.022222222222222254,
+        "accuracy_delta": 0.10999999999999999,
+        "false_negative_rate_delta": -0.9
+      }
+    }
+  }
+}

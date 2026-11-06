@@ -1,0 +1,4 @@
+experiment_id,name,image_status,clinical_status,real_data_status,evaluation_mode,test_accuracy,test_roc_auc,test_sensitivity,test_specificity,notes
+EXP-01,Complete Modality Baseline,Available,Available,BLOCKED (ISSUE-01: No verified image-patient linkage),Synthetic Architecture Demonstration Only,,,,,Multimodal architecture operational; real evaluation awaits verified image-clinical pairs.
+EXP-02,Image Modality Unavailable (Clinical Fallback),Missing,Available,COMPLETED (Evaluated on Real Cohort A Test Split),"Real Patient Data (Cohort A Test, N=80)",0.75,0.5746527777777778,0.25,0.8055555555555556,TDI image absent; router cleanly redirected to independently trained Module 16 Clinical-Only MLP.
+EXP-03,Clinical Modality Unavailable (Image Fallback),Available,Missing,BLOCKED (ISSUE-01: No verified image labels or trained weights),Blocked,,,,,Clinical data absent; cannot evaluate real image predictions without verified ground truth.
