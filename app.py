@@ -33,6 +33,12 @@ from app_pages import (
     shap_explainability,
     research_findings,
     project_status,
+    review_overview,
+    review_dataset,
+    review_methodology,
+    review_evaluation,
+    review_explainability,
+    review_status,
 )
 
 # ─── Page configuration ───────────────────────────────────────────────────────
@@ -138,9 +144,20 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ─── Navigation map ───────────────────────────────────────────────────────────
-PAGES = {
-    "Research Overview": research_overview.render,
+# ─── Navigation maps ──────────────────────────────────────────────────────────
+# 1. Primary Faculty Review Mode (6 clean, high-impact presentation sections)
+REVIEW_PAGES = {
+    "Research Overview": review_overview.render,
+    "Dataset Overview": review_dataset.render,
+    "Proposed Methodology": review_methodology.render,
+    "Model Evaluation": review_evaluation.render,
+    "Explainable AI": review_explainability.render,
+    "Research Status & Future Scope": review_status.render,
+}
+
+# 2. Advanced Technical Mode (All 13 modular system stages for deep technical inspection)
+TECHNICAL_PAGES = {
+    "Research Overview (Full)": research_overview.render,
     "Dataset & Cohort Analysis": dataset_cohort_analysis.render,
     "Clinical Data Processing": clinical_processing.render,
     "Doppler Image Processing": image_processing.render,
@@ -155,7 +172,10 @@ PAGES = {
     "Project Completion Status": project_status.render,
 }
 
-# Group labels for sidebar visual separation
+# Default page map exposed to module namespace for backward compatibility and test stability
+PAGES = REVIEW_PAGES
+
+# Group labels for sidebar visual separation (Technical mode)
 SECTION_BREAKS = {
     "Deep Learning Feature Extraction": "─── Deep Learning Pipeline ───",
     "Research Findings & Key Observations": "─── Findings & Status ───",
@@ -176,6 +196,24 @@ with st.sidebar:
         """,
         unsafe_allow_html=True,
     )
+    st.divider()
+
+    # Presentation Mode Switcher
+    st.markdown(
+        '<div style="font-size:0.7rem;color:#475569;font-weight:600;letter-spacing:0.06em;'
+        'text-transform:uppercase;margin-bottom:6px;">Dashboard Mode</div>',
+        unsafe_allow_html=True,
+    )
+    mode = st.radio(
+        "Dashboard Mode",
+        options=["🎓 Faculty Review (6 Sections)", "🔬 Technical Modules (All 13)"],
+        index=0,
+        label_visibility="collapsed",
+    )
+    
+    current_pages = REVIEW_PAGES if "Faculty Review" in mode else TECHNICAL_PAGES
+    PAGES = current_pages
+
     st.divider()
 
     # System health info
@@ -201,7 +239,8 @@ with st.sidebar:
 
     selected = st.radio(
         "Go to",
-        list(PAGES.keys()),
+        list(current_pages.keys()),
+        index=0,
         label_visibility="collapsed",
     )
 
